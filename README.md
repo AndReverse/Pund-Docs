@@ -1,9 +1,5 @@
 ﻿# Pund
 
-Pund is the scripting language of MusicVoice — a Minecraft bot and music engine.
-
-Every command starts with `!`. Lines without `!` are comments.
-
 ```
 !voice enable
 !walk straight 5
@@ -29,7 +25,7 @@ Every command starts with `!`. Lines without `!` are comments.
 | flow | `wait`, `sleepms`, `echo`, `set`, `loop … end`, `if … endif`, `help` |
 | bot | `connect`, `disconnect`, `reconnect`, `stats`, `version` |
 
-## Control flow
+## Flow
 
 ```
 !loop 3
@@ -47,13 +43,3 @@ Every command starts with `!`. Lines without `!` are comments.
 ```
 
 Conditions: `online`, `offline`, `voice`, `no voice`, `ads`, `no ads`.
-
-## Adverts
-
-```
-!ad 15m global Buying diamonds, dm me   # sends "!Buying diamonds, dm me" every 15 min
-!ad 30s local Selling wool              # sends the text as-is every 30 s
-!stopad                                 # stops everything
-```
-
-Units: `500ms`, `30s`, `15m`, `1h`.
