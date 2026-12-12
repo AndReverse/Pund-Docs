@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pund — documentation</title>
+<meta name="description" content="Pund scripting language reference for MusicVoice">
+<style>
+  :root { color-scheme: dark; }
+  body{margin:0;background:#0b0b0b;color:#d6d6d6;font:14px/1.65 "Segoe UI",system-ui,sans-serif;}
+  .wrap{max-width:920px;margin:0 auto;padding:40px 24px 80px;}
+  h1{font-size:28px;margin:0 0 4px;color:#fff;}
+  .tag{color:#1ed760;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;}
+  .sub{color:#8c8c8c;margin-bottom:26px;}
+  h2{font-size:16px;margin:32px 0 10px;color:#1ed760;}
+  code{background:#161616;border:1px solid #242424;border-radius:5px;padding:1px 6px;font-family:Consolas,monospace;font-size:13px;color:#eaeaea;}
+  table{width:100%;border-collapse:collapse;margin-top:6px;}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #1c1c1c;vertical-align:top;}
+  th{color:#9a9a9a;font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em;}
+  td code{white-space:nowrap;}
+  .note{border-left:2px solid #1ed760;padding:8px 14px;background:#101010;color:#b8b8b8;margin:18px 0;}
+  pre{background:#101010;border:1px solid #1c1c1c;border-radius:8px;padding:14px 16px;overflow:auto;font-family:Consolas,monospace;font-size:13px;color:#cfd6cf;}
+  a{color:#5fd75f;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pund</h1>
+  <div class="tag">MusicVoice scripting language · v2</div>
+  <div class="sub">A script is a list of lines. Every command starts with <code>!</code>; lines without <code>!</code> are treated as comments. Run a script from the <b>Script</b> tab, press <code>Ctrl+Enter</code>, or call <code>!help &lt;section&gt;</code> to filter this reference.</div>
+
+  <h2>Movement</h2>
+  <table>
+    <tr><th>Command</th><th>Description</th></tr>
+    <tr><td><code>!walk straight 10</code></td><td>Walk N blocks: <code>straight</code>, <code>back</code>, <code>left</code>, <code>right</code></td></tr>
+    <tr><td><code>!turn left 90</code></td><td>Rotate: <code>left</code>, <code>right</code>, <code>around</code></td></tr>
+    <tr><td><code>!jump</code></td><td>Single jump</td></tr>
+    <tr><td><code>!sneak on</code> / <code>!sprint on</code></td><td>Crouch / sprint toggle (<code>off</code> to disable)</td></tr>
+    <tr><td><code>!stop</code></td><td>Reset every movement key</td></tr>
+    <tr><td><code>!look Steve</code></td><td>Look at a player</td></tr>
+    <tr><td><code>!lookat 100 64 -20</code></td><td>Look at coordinates</td></tr>
+    <tr><td><code>!rotation 90 0</code></td><td>Absolute yaw / pitch</td></tr>
+    <tr><td><code>!facing</code></td><td>Current facing direction</td></tr>
+    <tr><td><code>!follow Steve on</code></td><td>Keep aim on a player</td></tr>
+    <tr><td><code>!goto 100 64 -20</code> / <code>!tp 100 64 -20</code></td><td>Travel / teleport</td></tr>
+    <tr><td><code>!pos</code> / <code>!where</code></td><td>Coordinates</td></tr>
+  </table>
+
+  <h2>Chat</h2>
+  <table>
+    <tr><td><code>!say hello</code> / <code>!send hello</code></td><td>Send a chat message</td></tr>
+    <tr><td><code>!cmd /s2</code></td><td>Run a server command</td></tr>
+    <tr><td><code>!msg Steve hi</code></td><td>Private message (<code>!whisper</code>, <code>!w</code>)</td></tr>
+    <tr><td><code>!reply sure</code></td><td>Reply to last whisper (<code>/r</code>)</td></tr>
+  </table>
+
+  <h2>Adverts</h2>
+  <table>
+    <tr><td><code>!ad 15m global Buying diamonds</code></td><td>Sends <code>!Buying diamonds</code> every 15 minutes</td></tr>
+    <tr><td><code>!ad 30s local Selling wool</code></td><td>Sends the text as-is every 30 seconds</td></tr>
+    <tr><td><code>!ad stop</code> / <code>!stopad</code></td><td>Stop all adverts</td></tr>
+    <tr><td><code>!ad list</code></td><td>Show running adverts</td></tr>
+  </table>
+  <div class="note">Interval units: <code>500ms</code>, <code>30s</code>, <code>15m</code>, <code>1h</code>. Adverts stop when the engine closes.</div>
+
+  <h2>Inventory</h2>
+  <table>
+    <tr><td><code>!inv</code> / <code>!count diamond</code></td><td>List items / count one item</td></tr>
+    <tr><td><code>!equip sword</code> / <code>!equip helmet head</code></td><td>Hold item or wear in slot</td></tr>
+    <tr><td><code>!armor</code></td><td>Show equipped armor</td></tr>
+    <tr><td><code>!hotbar 3</code></td><td>Select hotbar slot 1–9</td></tr>
+    <tr><td><code>!drop 36 5</code> / <code>!drop all</code></td><td>Toss from slot / everything</td></tr>
+    <tr><td><code>!toss bread 3</code></td><td>Toss by name</td></tr>
+    <tr><td><code>!use</code> / <code>!takeoff armor</code> / <code>!clear</code></td><td>Use item, unequip armor, <code>/clear</code></td></tr>
+  </table>
+
+  <h2>Combat</h2>
+  <table>
+    <tr><td><code>!attack Steve 3</code> / <code>!attack nearest</code></td><td>Hit a player or the closest one</td></tr>
+    <tr><td><code>!guard on</code></td><td>Auto-attack anything within 6 blocks</td></tr>
+    <tr><td><code>!eat bread</code> / <code>!autoeat on</code></td><td>Eat now / eat automatically when hungry</td></tr>
+  </table>
+
+  <h2>World</h2>
+  <table>
+    <tr><td><code>!dig 100 64 -20</code></td><td>Break the block at coordinates</td></tr>
+    <tr><td><code>!mine diamond_ore 3</code></td><td>Find and mine nearest matching block</td></tr>
+    <tr><td><code>!sleep</code> / <code>!respawn</code></td><td>Use a bed / respawn</td></tr>
+    <tr><td><code>!time</code> / <code>!health</code> / <code>!food</code> / <code>!dimension</code></td><td>World and player state</td></tr>
+  </table>
+
+  <h2>Players</h2>
+  <table>
+    <tr><td><code>!players</code></td><td>Online list</td></tr>
+    <tr><td><code>!nearby 20</code></td><td>Players within radius</td></tr>
+    <tr><td><code>!who Steve</code></td><td>Player coordinates</td></tr>
+    <tr><td><code>!ping</code></td><td>Connection latency</td></tr>
+  </table>
+
+  <h2>Voice &amp; music</h2>
+  <table>
+    <tr><td><code>!voice enable</code> / <code>!voice disable</code></td><td>Voice chat</td></tr>
+    <tr><td><code>!music &lt;url&gt;</code></td><td>Queue a track by link</td></tr>
+    <tr><td><code>!music stop|next|pause|play</code></td><td>Player control</td></tr>
+    <tr><td><code>!volume 60</code></td><td>Volume 0–100</td></tr>
+    <tr><td><code>!loop on</code> / <code>!shuffle on</code></td><td>Playlist loop / shuffle</td></tr>
+  </table>
+
+  <h2>Flow control</h2>
+  <table>
+    <tr><td><code>!wait 3</code></td><td>Pause in seconds</td></tr>
+    <tr><td><code>!sleepms 2s</code></td><td>Pause with a unit</td></tr>
+    <tr><td><code>!echo text</code></td><td>Print to the console</td></tr>
+    <tr><td><code>!set name value</code></td><td>Variable, used as <code>$name</code></td></tr>
+    <tr><td><code>!loop 3 … !end</code></td><td>Repeat a block</td></tr>
+    <tr><td><code>!if online … !endif</code></td><td>Conditional block</td></tr>
+  </table>
+  <div class="sub">Conditions: <code>online</code>, <code>offline</code>, <code>voice</code>, <code>no voice</code>, <code>ads</code>, <code>no ads</code>.</div>
+
+  <h2>Bot</h2>
+  <table>
+    <tr><td><code>!connect</code> / <code>!disconnect</code> / <code>!reconnect</code></td><td>Server session</td></tr>
+    <tr><td><code>!stats</code> / <code>!version</code></td><td>Uptime, ping, players / language version</td></tr>
+  </table>
+
+  <h2>Example</h2>
+  <pre>!voice enable
+!walk straight 5
+!turn right 90
+!ad 10m global Buying diamonds, dm me
+!set owner Steve
+!say $owner is online
+!players
+!pos</pre>
+
+  <h2>Loops and variables</h2>
+  <pre>!loop 3
+!say tick
+!turn right 45
+!wait 1
+!end
+
+!if voice
+!say voice is up
+!endif</pre>
+</div>
+</body>
+</html>
